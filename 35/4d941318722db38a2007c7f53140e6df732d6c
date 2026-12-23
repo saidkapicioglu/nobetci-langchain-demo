@@ -1,0 +1,169 @@
+.env.example
+  s_5bc56dd593b20e::t_02edbd411f179b 1-11
+.gitignore
+  s_5bc56dd593b20e::t_75d6b63c492dd3 1-27
+.python-version
+  s_5bc56dd593b20e::t_f33f17316095c9 1
+README.md
+  s_5bc56dd593b20e::t_8894b362c46537 1-367
+bolum10_doc_helper/01_ingestion.py
+  s_5bc56dd593b20e::t_151dfa1abba55d 1-106
+bolum10_doc_helper/02_rag_agent.py
+  s_5bc56dd593b20e::t_a098caf6892a3c 1-27
+bolum10_doc_helper/03_arayuz.py
+  s_5bc56dd593b20e::t_12d79cfed0bbc3 1-60
+bolum10_doc_helper/ayarlar.py
+  s_5bc56dd593b20e::t_8a6ecb697ee1cb 1-44
+bolum10_doc_helper/cekirdek.py
+  s_5bc56dd593b20e::t_e3a6a77356c8b8 1-61
+bolum11_prompt/01_zero_few_shot.py
+  s_5bc56dd593b20e::t_d2d201e6206c00 1-68
+bolum11_prompt/02_system_prompt_kivam.py
+  s_5bc56dd593b20e::t_6dc46ea4580e32 1-74
+bolum11_prompt/ortak.py
+  s_5bc56dd593b20e::t_0c1785c4e8ee40 1-18
+bolum13_langgraph/01_graf_temelleri.py
+  s_5bc56dd593b20e::t_a5353a290f978d 1-78
+bolum13_langgraph/02_react_graf.py
+  s_5bc56dd593b20e::t_e556f8dadcbd67 1-89
+bolum13_langgraph/03_create_agent_da_graf.py
+  s_5bc56dd593b20e::t_3355fcce24bd18 1-18
+bolum13_langgraph/04_insan_onayi.py
+  s_5bc56dd593b20e::t_786a2b8d482687 1-67
+bolum13_langgraph/ortak.py
+  s_5bc56dd593b20e::t_cfa8a688a1c0a0 1-56
+bolum14_reflection/01_reflection_agent.py
+  s_5bc56dd593b20e::t_7f3688efac3bbf 1-134
+bolum15_reflexion/01_ilk_taslak.py
+  s_5bc56dd593b20e::t_07ff26d92d1dfb 1-33
+bolum15_reflexion/02_reflexion_agent.py
+  s_5bc56dd593b20e::t_205d77028107ef 1-117
+bolum15_reflexion/ortak.py
+  s_5bc56dd593b20e::t_acac18974bd8a5 1-152
+bolum16_agentic_rag/01_hakemler.py
+  s_5bc56dd593b20e::t_bc816e6641939a 1-93
+bolum16_agentic_rag/02_corrective_rag.py
+  s_5bc56dd593b20e::t_ca6a90a51c1fdb 1-37
+bolum16_agentic_rag/03_adaptive_rag.py
+  s_5bc56dd593b20e::t_4e3b558e61d1d5 1-37
+bolum16_agentic_rag/ortak.py
+  s_5bc56dd593b20e::t_216126227570f6 1-352
+bolum18_mcp/01_mcp_istemci.py
+  s_5bc56dd593b20e::t_a5f871a5add1ed 1-67
+bolum18_mcp/02_mcp_agent.py
+  s_5bc56dd593b20e::t_3a80fecd0e89bb 1-74
+bolum18_mcp/03_http_ortak_sunucu.py
+  s_5bc56dd593b20e::t_17f8ca82a3afa2 1-64
+bolum18_mcp/dokuman_sunucusu.py
+  s_5bc56dd593b20e::t_12f4d5256af124 1-80
+bolum19_deep_agents/01_plan_ve_dosya.py
+  s_5bc56dd593b20e::t_308db8f237218c 1-64
+bolum19_deep_agents/02_alt_ajan.py
+  s_5bc56dd593b20e::t_f2bd1deb4bdb92 1-52
+bolum19_deep_agents/03_skill.py
+  s_5bc56dd593b20e::t_6f417676d6b8d9 1-50
+bolum19_deep_agents/ortak.py
+  s_5bc56dd593b20e::t_d3dfc70b0f92df 1-95
+bolum19_deep_agents/skills/pr-ozeti/SKILL.md
+  s_5bc56dd593b20e::t_086430cd62f225 1-15
+bolum3_search_agent/01_ilk_agent.py
+  s_5bc56dd593b20e::t_43ed0fa23593cc 1-45
+bolum3_search_agent/02_tavily_ozel_tool.py
+  s_5bc56dd593b20e::t_0ac9c9e9113817 1-54
+bolum3_search_agent/03_tavily_hazir_tool.py
+  s_5bc56dd593b20e::t_ce3d9b76e85d8f 1-37
+bolum3_search_agent/04_structured_output.py
+  s_5bc56dd593b20e::t_ee37888642d019 1-87
+bolum3_search_agent/ortak.py
+  s_5bc56dd593b20e::t_7d39e99bd5f429 1-49
+bolum4_6_agents_under_the_hood/01_react_dongusu_langchain.py
+  s_5bc56dd593b20e::t_9fbd08f1dc74df 1-145
+bolum9_rag/01_ingestion.py
+  s_5bc56dd593b20e::t_00a25ac9e44d98 1-47
+bolum9_rag/02_anlamla_arama.py
+  s_5bc56dd593b20e::t_8c75dc52179ff0 1-42
+bolum9_rag/03_rag_zinciri.py
+  s_5bc56dd593b20e::t_c19b59d3bd1bda 1-86
+bolum9_rag/ortak.py
+  s_5bc56dd593b20e::t_2195267707a69a 1-44
+bolum9_rag/vektor_veritabani.txt
+  s_5bc56dd593b20e::t_8d1024b54558a3 1-37
+nobetci/araclar.py
+  s_5bc56dd593b20e::t_d0d8c2727a2412 1-67
+nobetci/asama1_langchain.py
+  s_5bc56dd593b20e::t_efc9aabcb0fa8b 1-57
+nobetci/asama2_agent.py
+  s_5bc56dd593b20e::t_ce83bd60220992 1-31
+nobetci/asama3_rag.py
+  s_5bc56dd593b20e::t_29070265419c36 1-66
+nobetci/asama4_langgraph.py
+  s_5bc56dd593b20e::t_6b55b234b1ae3e 1-157
+nobetci/asama5_reflexion.py
+  s_5bc56dd593b20e::t_a62b5cfba7be77 1-171
+nobetci/asama6_agentic_rag.py
+  s_5bc56dd593b20e::t_7abce1728cebd6 1-139
+nobetci/asama7_mcp.py
+  s_5bc56dd593b20e::t_b7b8379ee3f577 1-111
+nobetci/mcp_sunucu.py
+  s_5bc56dd593b20e::t_c2a82cd94dab28 1-69
+nobetci/ortak.py
+  s_5bc56dd593b20e::t_2dc8e8aec40888 1-91
+nobetci/pano.cs
+  s_5bc56dd593b20e::t_2cd0c08e93371b 1-42
+nobetci/runbook.py
+  s_5bc56dd593b20e::t_b8e9f3c859cec3 1-49
+nobetci/site/asamalar.py
+  s_5bc56dd593b20e::t_23a82f847e9c37 1-524
+nobetci/site/index.html
+  s_5bc56dd593b20e::t_0dec6fd24f5c26 1-332
+nobetci/site/kayitlar/asama1.json
+  s_5bc56dd593b20e::t_25bd4ead918c0a 1-58
+nobetci/site/kayitlar/asama2.json
+  s_5bc56dd593b20e::t_0591046b1677ba 1-110
+nobetci/site/kayitlar/asama3.json
+  s_5bc56dd593b20e::t_6229427eda6679 1-154
+nobetci/site/kayitlar/asama4.json
+  s_5bc56dd593b20e::t_d725036e309e09 1-200
+nobetci/site/kayitlar/asama5.json
+  s_5bc56dd593b20e::t_8767958cd75b19 1-272
+nobetci/site/kayitlar/asama6.json
+  s_5bc56dd593b20e::t_933b6a151c3777 1-213
+nobetci/site/kayitlar/asama7.json
+  s_5bc56dd593b20e::t_39dab15bab4fa4 1-317
+nobetci/site/sunucu.py
+  s_5bc56dd593b20e::t_eb38b49367472f 1-308
+nobetci/veri/deploylar.txt
+  s_5bc56dd593b20e::t_723c0bf8e9d64e 1-5
+nobetci/veri/loglar.txt
+  s_5bc56dd593b20e::t_89cbdb4a01c0d0 1-15
+nobetci/veri/rollback_sonrasi.txt
+  s_5bc56dd593b20e::t_299a3aeb7ea2ae 1-4
+nobetci/veri/runbooklar/odeme-saglayicisi.md
+  s_5bc56dd593b20e::t_994f13aa63fabf 1-9
+nobetci/veri/runbooklar/rollback.md
+  s_5bc56dd593b20e::t_f7aa78356963dd 1-10
+nobetci/veri/runbooklar/siparis-kuyrugu.md
+  s_5bc56dd593b20e::t_50a20e9692cff4 1-9
+nobetci/veri/runbooklar/veritabani-havuzu.md
+  s_5bc56dd593b20e::t_f13039c42acead 1-12
+pyproject.toml
+  s_5bc56dd593b20e::t_d53e0dc4958192 1-20
+uv.lock
+  s_5bc56dd593b20e::t_285cbd710e36cb 1-3941
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "354d941318722db38a2007c7f53140e6df732d6c",
+  "prompts": {},
+  "sessions": {
+    "s_5bc56dd593b20e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee347728-9fb1-4447-acd9-9c8ffb010b8e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Said Kapıcıoğlu <29982900+saidkapicioglu@users.noreply.github.com>"
+    }
+  }
+}
