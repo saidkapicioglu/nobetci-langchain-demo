@@ -1,0 +1,154 @@
+{
+ "tarih": "22.12.2026 14:44",
+ "soru": "Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?",
+ "olaylar": [
+  [
+   1.1,
+   ""
+  ],
+  [
+   1.1,
+   "[hazırlık] Runbook'lar 9 parçaya bölündü, vektöre çevrildi"
+  ],
+  [
+   1.1,
+   ""
+  ],
+  [
+   1.1,
+   "[soru]   Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?"
+  ],
+  [
+   1.1,
+   "[model]  qwen3:4b düşünüyor..."
+  ],
+  [
+   15.2,
+   "[model]  Araç istiyor: log_ara({'servis': 'odeme-api'})"
+  ],
+  [
+   15.2,
+   "[model]  Araç istiyor: son_deploylar({'servis': 'odeme-api'})"
+  ],
+  [
+   15.2,
+   "[araç]   son_deploylar çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   15.2,
+   "         | 2026-12-21 10:15 odeme-api   v2.8.0 Kart doğrulama iyileştirmesi"
+  ],
+  [
+   15.2,
+   "         | 2026-12-22 14:02 odeme-api   v2.8.1 Veritabanı ayarları yeni config dosyasına taşındı"
+  ],
+  [
+   15.2,
+   "[araç]   log_ara çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   15.2,
+   "         | 13:58:31 odeme-api   INFO  Ödeme alındı, 120 ms"
+  ],
+  [
+   15.2,
+   "         | 14:01:47 odeme-api   INFO  Ödeme alındı, 118 ms"
+  ],
+  [
+   15.2,
+   "         | 14:02:05 odeme-api   INFO  Uygulama başladı, sürüm v2.8.1"
+  ],
+  [
+   15.2,
+   "         | 14:02:06 odeme-api   INFO  Veritabanı bağlantı havuzu: max=10"
+  ],
+  [
+   15.2,
+   "         | 14:03:12 odeme-api   WARN  Bağlantı havuzunda bekleyen istek: 37"
+  ],
+  [
+   15.2,
+   "         | 14:03:20 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   15.2,
+   "         | 14:04:02 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   15.2,
+   "         | 14:06:15 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   15.2,
+   "         | 14:07:58 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   33.2,
+   "[model]  Başka araç istemedi, cevabı yazdı"
+  ],
+  [
+   33.2,
+   "[bulgu]  Logdaki hata: \"odeme-db bağlantı havuzu dolu (10/10)\" hatası, saat 14:03:20'te başladı.  "
+  ],
+  [
+   33.2,
+   "Sürüm v2.8.0'dan v2.8.1'e geçiş yapılıp hata oluştu."
+  ],
+  [
+   33.2,
+   "[arama]  Runbook'larda en yakın 3 parça:"
+  ],
+  [
+   33.2,
+   "         | veritabani-havuzu.md > Belirti"
+  ],
+  [
+   33.2,
+   "         | veritabani-havuzu.md > Ne yapılır"
+  ],
+  [
+   33.2,
+   "         | veritabani-havuzu.md > Kime haber verilir"
+  ],
+  [
+   33.2,
+   "[model]  Runbook'u okuyup cevabı yazıyor..."
+  ],
+  [
+   73.1,
+   "[bitti]  72 sn"
+  ],
+  [
+   73.1,
+   ""
+  ],
+  [
+   73.1,
+   "CEVAP"
+  ],
+  [
+   73.1,
+   "1. Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap."
+  ],
+  [
+   73.1,
+   "2. Rollback sonrası logda havuzun max=50 olduğunu doğrula."
+  ],
+  [
+   73.1,
+   "3. Havuz boyutunu canlıda elle büyütmek yasaktır."
+  ],
+  [
+   73.1,
+   "4. 15 dakikada düzelmezse veritabanı ekibinin nöbetçisini arayın."
+  ],
+  [
+   73.1,
+   "Kaynak: veritabani-havuzu.md"
+  ],
+  [
+   74.7,
+   ""
+  ]
+ ]
+}

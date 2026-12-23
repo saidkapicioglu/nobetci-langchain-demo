@@ -1,0 +1,213 @@
+{
+ "tarih": "22.12.2026 17:04",
+ "soru": "Bildirim servisi (bildirim-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?",
+ "olaylar": [
+  [
+   1.2,
+   ""
+  ],
+  [
+   1.2,
+   "[soru]   Bildirim servisi (bildirim-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?"
+  ],
+  [
+   1.2,
+   "[model]  qwen3:4b düşünüyor..."
+  ],
+  [
+   1.3,
+   "[incele] Loglar ve deploy'lar kontrol ediliyor (2. aşamadaki agent)"
+  ],
+  [
+   37.8,
+   "[model]  Araç istiyor: log_ara({'servis': 'bildirim-api'})"
+  ],
+  [
+   37.8,
+   "[model]  Araç istiyor: son_deploylar({'servis': 'bildirim-api'})"
+  ],
+  [
+   37.8,
+   "[araç]   son_deploylar çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   37.8,
+   "         | 2026-12-19 16:30 bildirim-api v3.1.0 Yeni e-posta şablonu"
+  ],
+  [
+   37.8,
+   "         | 2026-12-21 11:05 bildirim-api v3.1.1 SMS metni düzeltmesi"
+  ],
+  [
+   37.8,
+   "[araç]   log_ara çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   37.8,
+   "         | 13:52:18 bildirim-api INFO  Bildirim gönderildi, 35 ms"
+  ],
+  [
+   37.8,
+   "         | 14:04:31 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'"
+  ],
+  [
+   37.8,
+   "         | 14:05:02 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'"
+  ],
+  [
+   37.8,
+   "         | 14:07:20 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'"
+  ],
+  [
+   68.4,
+   "[model]  Başka araç istemedi, cevabı yazdı"
+  ],
+  [
+   68.4,
+   "[bulgu]  Logdaki hata: Redis OOM hatası (used memory > maxmemory), saat 14:04:31'de başladı.  "
+  ],
+  [
+   68.4,
+   "Sürüm geçiş: v3.1.0'dan v3.1.1'e."
+  ],
+  [
+   68.5,
+   "[arama]  Runbook bulundu: veritabani-havuzu.md"
+  ],
+  [
+   68.5,
+   "[hakem]  Bu runbook gerçekten bu hatayı mı anlatıyor?"
+  ],
+  [
+   72.7,
+   "         | Hata: Redis OOM hatası (used memory > maxmemory), saat 14:04:31'de başladı."
+  ],
+  [
+   72.7,
+   "         | Runbook: Veritabanı bağlantı havuzu dolması"
+  ],
+  [
+   72.7,
+   "[hakem]  İlgisiz, runbook elendi"
+  ],
+  [
+   72.7,
+   "[web]    Tavily'de aranıyor: RedisError: OOM command not allowed when used memory > 'maxmemory'"
+  ],
+  [
+   73.3,
+   "         | OOM error | Docs (https://redis.io/docs/latest/develop/reference/errors/common/oom)"
+  ],
+  [
+   73.3,
+   "         | How to Fix 'OOM command not allowed when used memory > maxmemory' in Redis (2026) | Markaicode (https://markaicode.com/errors/redis-memory-exceeded-fix)"
+  ],
+  [
+   73.3,
+   "         | Redis 'OOM Command Not Allowed' Error: Find the Cause and Fix · Relia (https://tryrelia.com/blog/redis-oom-command-not-allowed-maxmemory-fix)"
+  ],
+  [
+   73.3,
+   "[model]  Web sonuçlarını okuyup öneri yazıyor..."
+  ],
+  [
+   77.1,
+   "[bitti]  76 sn"
+  ],
+  [
+   77.1,
+   ""
+  ],
+  [
+   77.1,
+   "CEVAP"
+  ],
+  [
+   77.1,
+   "Bu sorun için runbook'umuz yok, sisteme dokunmadım."
+  ],
+  [
+   77.1,
+   "Neden: Redis'in maxmemory sınırını aştığı için veri eklenemiyor."
+  ],
+  [
+   77.1,
+   ""
+  ],
+  [
+   77.1,
+   "Web'den öneri (ekip onaylı değil, uygulamadan önce kontrol et):"
+  ],
+  [
+   77.1,
+   "1. INFO memory komutu ile kullanılan bellek miktarını ve maxmemory sınırını karşılaştırın."
+  ],
+  [
+   77.1,
+   "2. maxmemory değerini artırın veya maxmemory_policy ayarını 'allkeys-lru' olarak değiştirin."
+  ],
+  [
+   77.1,
+   "3. Yeni veriler için TTL (time to live) süreleri ekleyin ve sık sık bellek kullanımını kontrol edin."
+  ],
+  [
+   77.1,
+   ""
+  ],
+  [
+   77.1,
+   "Kaynaklar:"
+  ],
+  [
+   77.1,
+   "- https://redis.io/docs/latest/develop/reference/errors/common/oom"
+  ],
+  [
+   77.1,
+   "- https://markaicode.com/errors/redis-memory-exceeded-fix"
+  ],
+  [
+   77.1,
+   "- https://tryrelia.com/blog/redis-oom-command-not-allowed-maxmemory-fix"
+  ],
+  [
+   79.0,
+   ""
+  ]
+ ],
+ "ret": [],
+ "onceki": [
+  "",
+  "[soru]   Bildirim servisi (bildirim-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?",
+  "[model]  qwen3:4b düşünüyor...",
+  "[incele] Loglar ve deploy'lar kontrol ediliyor (2. aşamadaki agent)",
+  "[model]  Araç istiyor: log_ara({'servis': 'bildirim-api'})",
+  "[model]  Araç istiyor: son_deploylar({'servis': 'bildirim-api'})",
+  "[araç]   son_deploylar çalıştı, sonuç modele gönderildi:",
+  "         | 2026-12-19 16:30 bildirim-api v3.1.0 Yeni e-posta şablonu",
+  "         | 2026-12-21 11:05 bildirim-api v3.1.1 SMS metni düzeltmesi",
+  "[araç]   log_ara çalıştı, sonuç modele gönderildi:",
+  "         | 13:52:18 bildirim-api INFO  Bildirim gönderildi, 35 ms",
+  "         | 14:04:31 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'",
+  "         | 14:05:02 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'",
+  "         | 14:07:20 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'",
+  "[model]  Başka araç istemedi, cevabı yazdı",
+  "[bulgu]  Logdaki hata: Redis OOM hatası (used memory > maxmemory), saat 14:04:31'de başladı.  ",
+  "Sürüm geçiş: v3.1.0'dan v3.1.1'e.",
+  "[arama]  Runbook bulundu: veritabani-havuzu.md",
+  "[karar]  Model runbook'u okuyor: rollback gerekiyor mu?",
+  "         | Runbook'un ilk adımı: Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap.",
+  "         | Rollback: gerekli",
+  "[durdu]  Graf bekliyor, state saklandı. Sıradaki: olay",
+  "[onay]   bildirim-api v3.1.0 sürümüne dönsün mü? (e/h)",
+  "[sen]    Onaylamadın",
+  "[bitti]  67 sn",
+  "",
+  "CEVAP",
+  "Onay vermedin, sisteme dokunmadım. Runbook'un adımları:",
+  "1. Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap.",
+  "2. Rollback sonrası logda havuzun max=50 olduğunu doğrula.",
+  "3. Havuz boyutunu canlıda elle büyütmek yasaktır, aynı veritabanını kullanan diğer servisler bağlantısız kalır.",
+  ""
+ ]
+}

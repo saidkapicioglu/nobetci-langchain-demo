@@ -1,0 +1,317 @@
+{
+ "tarih": "22.12.2026 17:17",
+ "soru": "Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?",
+ "olaylar": [
+  [
+   3.4,
+   ""
+  ],
+  [
+   3.4,
+   "[soru]   Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?"
+  ],
+  [
+   3.4,
+   "[model]  qwen3:4b düşünüyor..."
+  ],
+  [
+   3.5,
+   "[mcp]    Bağlanılıyor: http://127.0.0.1:8020/mcp"
+  ],
+  [
+   3.6,
+   "[mcp]    Sunucunun araçları: log_ara, son_deploylar, runbook_ara"
+  ],
+  [
+   16.6,
+   "[model]  Araç istiyor: log_ara({'servis': 'odeme-api'})"
+  ],
+  [
+   16.6,
+   "[model]  Araç istiyor: son_deploylar({'servis': 'odeme-api'})"
+  ],
+  [
+   16.6,
+   "[sunucu] log_ara çağrıldı: odeme-api"
+  ],
+  [
+   16.6,
+   "[sunucu] son_deploylar çağrıldı: odeme-api"
+  ],
+  [
+   16.7,
+   "[araç]   log_ara çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   16.7,
+   "         | 13:58:31 odeme-api   INFO  Ödeme alındı, 120 ms"
+  ],
+  [
+   16.7,
+   "         | 14:01:47 odeme-api   INFO  Ödeme alındı, 118 ms"
+  ],
+  [
+   16.7,
+   "         | 14:02:05 odeme-api   INFO  Uygulama başladı, sürüm v2.8.1"
+  ],
+  [
+   16.7,
+   "         | 14:02:06 odeme-api   INFO  Veritabanı bağlantı havuzu: max=10"
+  ],
+  [
+   16.7,
+   "         | 14:03:12 odeme-api   WARN  Bağlantı havuzunda bekleyen istek: 37"
+  ],
+  [
+   16.7,
+   "         | 14:03:20 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   16.7,
+   "         | 14:04:02 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   16.7,
+   "         | 14:06:15 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   16.7,
+   "         | 14:07:58 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   16.7,
+   "[araç]   son_deploylar çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   16.7,
+   "         | 2026-12-21 10:15 odeme-api   v2.8.0 Kart doğrulama iyileştirmesi"
+  ],
+  [
+   16.7,
+   "         | 2026-12-22 14:02 odeme-api   v2.8.1 Veritabanı ayarları yeni config dosyasına taşındı"
+  ],
+  [
+   35.7,
+   "[model]  Başka araç istemedi, cevabı yazdı"
+  ],
+  [
+   35.8,
+   "[bulgu]  Logdaki hata: Veritabanı bağlantı havuzu dolu (10/10) hatası, saat 14:03:20'te başladı.  "
+  ],
+  [
+   35.8,
+   "Sürüm v2.8.0'dan v2.8.1'e geçilmiş."
+  ],
+  [
+   35.8,
+   "[sunucu] runbook_ara çağrıldı: Logdaki hata: Veritabanı bağlantı havuzu dolu (10/10) hatası"
+  ],
+  [
+   35.8,
+   "[arama]  Sunucudan geldi: Runbook: Veritabanı bağlantı havuzu dolması"
+  ],
+  [
+   35.8,
+   "[hakem]  Bu runbook gerçekten bu hatayı mı anlatıyor?"
+  ],
+  [
+   38.3,
+   "         | Hata: Veritabanı bağlantı havuzu dolu (10/10) hatası"
+  ],
+  [
+   38.3,
+   "         | Runbook: Veritabanı bağlantı havuzu dolması"
+  ],
+  [
+   38.3,
+   "[hakem]  İlgili, runbook ile devam"
+  ],
+  [
+   38.3,
+   "[karar]  Model runbook'u okuyor: rollback gerekiyor mu?"
+  ],
+  [
+   40.0,
+   "         | Runbook'un ilk adımı: Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap."
+  ],
+  [
+   40.0,
+   "         | Rollback: gerekli"
+  ],
+  [
+   40.0,
+   "[sunucu] son_deploylar çağrıldı: odeme-api"
+  ],
+  [
+   40.1,
+   "[durdu]  Graf bekliyor, state saklandı. Sıradaki: onceki_asamalar"
+  ],
+  [
+   40.1,
+   "[onay]   odeme-api v2.8.0 sürümüne dönsün mü? (e/h)"
+  ],
+  [
+   40.1,
+   "[sen]    Onayladın"
+  ],
+  [
+   40.1,
+   "[rollback] odeme-api v2.8.0 sürümüne alındı (sahte)"
+  ],
+  [
+   40.1,
+   "[yaz]    1. taslak yazılıyor..."
+  ],
+  [
+   45.2,
+   "         | baslik: Veritabanı bağlantı havuzu dolu hatası"
+  ],
+  [
+   45.2,
+   "         | ne_oldu: Veritabanı bağlantı havuzu dolu (10/10) hatası, saat 14:03:20'te başladı ve 14:03:20'te düzeldi"
+  ],
+  [
+   45.2,
+   "         | neden: v2.8.0 sürümünden v2.8.1 sürümüne geçiş sırasında bağlantı havuzu sınırı 10/10 olarak düşmüştür"
+  ],
+  [
+   45.2,
+   "         | ne_yapildi: odeme-api v2.8.0 sürümüne geri alındı"
+  ],
+  [
+   45.2,
+   "         | onlem: Sorunsuz ayar değerinin yeni sürümlerde korunması için bağlantı havuzu sınırı ayarının v2.8.1 sürümlerinde 10/10 olarak sabitlenmesi gerekmektedir"
+  ],
+  [
+   45.2,
+   "[denetle] Rapor loglarla karşılaştırılıyor..."
+  ],
+  [
+   45.2,
+   "[sunucu] log_ara çağrıldı: odeme-api"
+  ],
+  [
+   47.7,
+   "[itiraz] Sorunsuz eski sürümdeki ayar değeri yok. Kanıt: 14:09:11 odeme-api   INFO  Veritabanı bağlantı havuzu: max=50"
+  ],
+  [
+   47.7,
+   "[itiraz] Sorunlu yeni sürümdeki ayar değeri yok. Kanıt: 14:02:06 odeme-api   INFO  Veritabanı bağlantı havuzu: max=10"
+  ],
+  [
+   47.7,
+   "[itiraz] Servisin düzeldiği saat yok ya da yanlış. Kanıt: 14:09:42 odeme-api   INFO  Ödeme alındı, 121 ms"
+  ],
+  [
+   47.7,
+   "[yaz]    2. taslak yazılıyor..."
+  ],
+  [
+   52.7,
+   "         | baslik: Veritabanı bağlantı havuzu dolu hatası"
+  ],
+  [
+   52.7,
+   "         | ne_oldu: Veritabanı bağlantı havuzu dolu (10/10) hatası, saat 14:03:20'te başladı ve 14:09:42'de düzeldi"
+  ],
+  [
+   52.7,
+   "         | neden: v2.8.0 sürümündeki 'max=50' ayar değeri, v2.8.1 sürümüne geçiş sırasında 10'a düşmüştür"
+  ],
+  [
+   52.7,
+   "         | ne_yapildi: odeme-api v2.8.0 sürümüne geri alındı"
+  ],
+  [
+   52.7,
+   "         | onlem: Yeni sürümlerde sorunsuz ayar değerinin korunması için veritabanı bağlantı havuzu maksimum değerini 50 olarak sabitleme"
+  ],
+  [
+   52.7,
+   "[denetle] Rapor loglarla karşılaştırılıyor..."
+  ],
+  [
+   52.7,
+   "[sunucu] log_ara çağrıldı: odeme-api"
+  ],
+  [
+   52.7,
+   "[tamam]  İtiraz yok, rapor kabul edildi"
+  ],
+  [
+   52.7,
+   "[bitti]  49 sn"
+  ],
+  [
+   52.7,
+   ""
+  ],
+  [
+   52.7,
+   "CEVAP"
+  ],
+  [
+   52.7,
+   "OLAY RAPORU: Veritabanı bağlantı havuzu dolu hatası"
+  ],
+  [
+   52.7,
+   "Ne oldu: Veritabanı bağlantı havuzu dolu (10/10) hatası, saat 14:03:20'te başladı ve 14:09:42'de düzeldi"
+  ],
+  [
+   52.7,
+   "Neden: v2.8.0 sürümündeki 'max=50' ayar değeri, v2.8.1 sürümüne geçiş sırasında 10'a düşmüştür"
+  ],
+  [
+   52.7,
+   "Ne yapıldı: odeme-api v2.8.0 sürümüne geri alındı"
+  ],
+  [
+   52.7,
+   "Önlem: Yeni sürümlerde sorunsuz ayar değerinin korunması için veritabanı bağlantı havuzu maksimum değerini 50 olarak sabitleme"
+  ],
+  [
+   54.7,
+   ""
+  ]
+ ],
+ "ret": [
+  [
+   36.4,
+   "[sen]    Onaylamadın"
+  ],
+  [
+   36.4,
+   "[bitti]  35 sn"
+  ],
+  [
+   36.4,
+   ""
+  ],
+  [
+   36.4,
+   "CEVAP"
+  ],
+  [
+   36.4,
+   "Onay vermedin, sisteme dokunmadım. Runbook'un adımları:"
+  ],
+  [
+   36.4,
+   "1. Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap."
+  ],
+  [
+   36.4,
+   "2. Rollback sonrası logda havuzun max=50 olduğunu doğrula."
+  ],
+  [
+   36.4,
+   "3. Havuz boyutunu canlıda elle büyütmek yasaktır, aynı veritabanını kullanan diğer servisler bağlantısız kalır."
+  ],
+  [
+   38.2,
+   ""
+  ]
+ ],
+ "onceki": []
+}

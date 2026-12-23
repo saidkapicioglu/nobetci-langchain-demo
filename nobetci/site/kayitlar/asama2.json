@@ -1,0 +1,110 @@
+{
+ "tarih": "22.12.2026 14:25",
+ "soru": "Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?",
+ "olaylar": [
+  [
+   0.9,
+   ""
+  ],
+  [
+   0.9,
+   "[soru]   Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?"
+  ],
+  [
+   0.9,
+   "[model]  qwen3:4b düşünüyor..."
+  ],
+  [
+   19.8,
+   "[model]  Araç istiyor: log_ara({'servis': 'odeme-api'})"
+  ],
+  [
+   19.8,
+   "[model]  Araç istiyor: son_deploylar({'servis': 'odeme-api'})"
+  ],
+  [
+   19.8,
+   "[araç]   son_deploylar çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   19.8,
+   "         | 2026-12-21 10:15 odeme-api   v2.8.0 Kart doğrulama iyileştirmesi"
+  ],
+  [
+   19.8,
+   "         | 2026-12-22 14:02 odeme-api   v2.8.1 Veritabanı ayarları yeni config dosyasına taşındı"
+  ],
+  [
+   19.8,
+   "[araç]   log_ara çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   19.8,
+   "         | 13:58:31 odeme-api   INFO  Ödeme alındı, 120 ms"
+  ],
+  [
+   19.8,
+   "         | 14:01:47 odeme-api   INFO  Ödeme alındı, 118 ms"
+  ],
+  [
+   19.8,
+   "         | 14:02:05 odeme-api   INFO  Uygulama başladı, sürüm v2.8.1"
+  ],
+  [
+   19.8,
+   "         | 14:02:06 odeme-api   INFO  Veritabanı bağlantı havuzu: max=10"
+  ],
+  [
+   19.8,
+   "         | 14:03:12 odeme-api   WARN  Bağlantı havuzunda bekleyen istek: 37"
+  ],
+  [
+   19.8,
+   "         | 14:03:20 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   19.8,
+   "         | 14:04:02 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   19.8,
+   "         | 14:06:15 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   19.8,
+   "         | 14:07:58 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   38.4,
+   "[model]  Başka araç istemedi, cevabı yazdı"
+  ],
+  [
+   38.4,
+   "[bitti]  37 sn"
+  ],
+  [
+   38.4,
+   ""
+  ],
+  [
+   38.4,
+   "CEVAP"
+  ],
+  [
+   38.4,
+   "1. Veritabanı bağlantı havuzu 10 maksimuma ulaştı (37 istek bekliyor), bu nedenle 500 hatası."
+  ],
+  [
+   38.4,
+   "2. Son deploy (v2.8.1) veritabanı ayarlarını yeni config dosyasına taşımış, bağlantı havuzu ayarları olası sorun nedeniyle."
+  ],
+  [
+   38.4,
+   "3. Bağlantı havuzu maksimum değerini artırın veya veritabanı performansını kontrol edin."
+  ],
+  [
+   40.0,
+   ""
+  ]
+ ]
+}

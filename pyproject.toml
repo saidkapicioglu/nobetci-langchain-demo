@@ -1,0 +1,20 @@
+[project]
+name = "langchain-course"
+version = "0.1.0"
+description = "Nöbetçi: LangChain, LangGraph, RAG ve MCP'yi tek demoda adım adım anlatan örnekler"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "black>=26.12.0",
+    "isort>=9.0.2",
+    "langchain[mcp]>=1.7.0",
+    "langchain-google-genai>=4.6.0",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.11",
+    "langchain-tavily>=0.2.18",
+    "langchain-text-splitters>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.68.0",
+    "tavily-python>=0.8.5",
+    "deepagents>=0.7.53",
+]

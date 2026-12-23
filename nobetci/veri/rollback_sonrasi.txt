@@ -1,0 +1,4 @@
+14:09:10 odeme-api   INFO  Uygulama başladı, sürüm v2.8.0
+14:09:11 odeme-api   INFO  Veritabanı bağlantı havuzu: max=50
+14:09:42 odeme-api   INFO  Ödeme alındı, 121 ms
+14:10:05 odeme-api   INFO  Ödeme alındı, 117 ms

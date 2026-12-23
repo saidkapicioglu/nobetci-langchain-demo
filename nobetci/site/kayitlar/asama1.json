@@ -1,0 +1,58 @@
+{
+ "tarih": "22.12.2026 14:24",
+ "soru": "Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?",
+ "olaylar": [
+  [
+   0.8,
+   ""
+  ],
+  [
+   0.8,
+   "[prompt] Şablon dolduruldu, modele giden mesajlar:"
+  ],
+  [
+   1.0,
+   "         system | Nöbetçi developer'a yardım eden bir asistansın. Türkçe, en fazla 3 kısa maddeyle cevap ver."
+  ],
+  [
+   1.0,
+   "         human  | Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?"
+  ],
+  [
+   1.0,
+   ""
+  ],
+  [
+   1.0,
+   "[model]  qwen3:4b düşünüyor..."
+  ],
+  [
+   25.6,
+   "[parser] Metin alındı (25 sn)"
+  ],
+  [
+   25.6,
+   ""
+  ],
+  [
+   25.6,
+   "CEVAP"
+  ],
+  [
+   25.6,
+   "1. Ödeme sunucu loglarını kontrol edin (500 hatası nedenini belirleyin).  "
+  ],
+  [
+   25.6,
+   "2. Ödeme sağlayıcısının hizmet durumunu (örneğin Stripe) kontrol edin.  "
+  ],
+  [
+   25.6,
+   "3. Sunucu kaynaklarını (CPU, bellek) kontrol edip gerekiyorsa ölçeklendirin."
+  ],
+  [
+   29.3,
+   ""
+  ]
+ ]
+}

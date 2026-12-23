@@ -1,0 +1,200 @@
+{
+ "tarih": "22.12.2026 16:08",
+ "soru": "Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?",
+ "olaylar": [
+  [
+   0.9,
+   ""
+  ],
+  [
+   0.9,
+   "[soru]   Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?"
+  ],
+  [
+   0.9,
+   "[model]  qwen3:4b düşünüyor..."
+  ],
+  [
+   1.0,
+   "[incele] Loglar ve deploy'lar kontrol ediliyor (2. aşamadaki agent)"
+  ],
+  [
+   14.0,
+   "[model]  Araç istiyor: log_ara({'servis': 'odeme-api'})"
+  ],
+  [
+   14.0,
+   "[model]  Araç istiyor: son_deploylar({'servis': 'odeme-api'})"
+  ],
+  [
+   14.0,
+   "[araç]   log_ara çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   14.0,
+   "         | 13:58:31 odeme-api   INFO  Ödeme alındı, 120 ms"
+  ],
+  [
+   14.0,
+   "         | 14:01:47 odeme-api   INFO  Ödeme alındı, 118 ms"
+  ],
+  [
+   14.0,
+   "         | 14:02:05 odeme-api   INFO  Uygulama başladı, sürüm v2.8.1"
+  ],
+  [
+   14.0,
+   "         | 14:02:06 odeme-api   INFO  Veritabanı bağlantı havuzu: max=10"
+  ],
+  [
+   14.0,
+   "         | 14:03:12 odeme-api   WARN  Bağlantı havuzunda bekleyen istek: 37"
+  ],
+  [
+   14.0,
+   "         | 14:03:20 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   14.0,
+   "         | 14:04:02 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   14.0,
+   "         | 14:06:15 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   14.0,
+   "         | 14:07:58 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   14.0,
+   "[araç]   son_deploylar çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   14.0,
+   "         | 2026-12-21 10:15 odeme-api   v2.8.0 Kart doğrulama iyileştirmesi"
+  ],
+  [
+   14.0,
+   "         | 2026-12-22 14:02 odeme-api   v2.8.1 Veritabanı ayarları yeni config dosyasına taşındı"
+  ],
+  [
+   31.6,
+   "[model]  Başka araç istemedi, cevabı yazdı"
+  ],
+  [
+   31.6,
+   "[bulgu]  Logdaki hata: \"odeme-db bağlantı havuzu dolu (10/10)\" hatası, saat 14:03:20'te başladı.  "
+  ],
+  [
+   31.6,
+   "Sürüm v2.8.0'dan v2.8.1'e geçiş yapılıp hata oluştu."
+  ],
+  [
+   31.6,
+   "[arama]  Runbook bulundu: veritabani-havuzu.md"
+  ],
+  [
+   31.6,
+   "[karar]  Model runbook'u okuyor: rollback gerekiyor mu?"
+  ],
+  [
+   33.1,
+   "         | Runbook'un ilk adımı: Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap."
+  ],
+  [
+   33.1,
+   "         | Rollback: gerekli"
+  ],
+  [
+   33.1,
+   "[durdu]  Graf bekliyor, state saklandı. Sıradaki: onay_al"
+  ],
+  [
+   33.1,
+   "[onay]   odeme-api v2.8.0 sürümüne dönsün mü? (e/h)"
+  ],
+  [
+   33.1,
+   "[sen]    Onayladın"
+  ],
+  [
+   33.1,
+   "[rollback] odeme-api v2.8.0 sürümüne alındı (sahte)"
+  ],
+  [
+   33.1,
+   "[bitti]  32 sn"
+  ],
+  [
+   33.1,
+   ""
+  ],
+  [
+   33.1,
+   "CEVAP"
+  ],
+  [
+   33.1,
+   "Onayınla odeme-api v2.8.0 sürümüne alındı. Yeni loglar:"
+  ],
+  [
+   33.1,
+   "14:09:10 odeme-api   INFO  Uygulama başladı, sürüm v2.8.0"
+  ],
+  [
+   33.1,
+   "14:09:11 odeme-api   INFO  Veritabanı bağlantı havuzu: max=50"
+  ],
+  [
+   33.1,
+   "14:09:42 odeme-api   INFO  Ödeme alındı, 121 ms"
+  ],
+  [
+   33.1,
+   "14:10:05 odeme-api   INFO  Ödeme alındı, 117 ms"
+  ],
+  [
+   34.7,
+   ""
+  ]
+ ],
+ "ret": [
+  [
+   32.8,
+   "[sen]    Onaylamadın"
+  ],
+  [
+   32.8,
+   "[bitti]  32 sn"
+  ],
+  [
+   32.8,
+   ""
+  ],
+  [
+   32.8,
+   "CEVAP"
+  ],
+  [
+   32.8,
+   "Onay vermedin, sisteme dokunmadım. Runbook'un adımları:"
+  ],
+  [
+   32.8,
+   "1. Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap."
+  ],
+  [
+   32.8,
+   "2. Rollback sonrası logda havuzun max=50 olduğunu doğrula."
+  ],
+  [
+   32.8,
+   "3. Havuz boyutunu canlıda elle büyütmek yasaktır, aynı veritabanını kullanan diğer servisler bağlantısız kalır."
+  ],
+  [
+   34.2,
+   ""
+  ]
+ ]
+}

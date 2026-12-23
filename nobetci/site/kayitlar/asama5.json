@@ -1,0 +1,272 @@
+{
+ "tarih": "22.12.2026 16:23",
+ "soru": "Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?",
+ "olaylar": [
+  [
+   1.1,
+   ""
+  ],
+  [
+   1.1,
+   "[soru]   Ödeme servisi (odeme-api) 5 dakikadır 500 hatası dönüyor. Ne yapayım?"
+  ],
+  [
+   1.1,
+   "[model]  qwen3:4b düşünüyor..."
+  ],
+  [
+   1.2,
+   "[incele] Loglar ve deploy'lar kontrol ediliyor (2. aşamadaki agent)"
+  ],
+  [
+   14.6,
+   "[model]  Araç istiyor: log_ara({'servis': 'odeme-api'})"
+  ],
+  [
+   14.6,
+   "[model]  Araç istiyor: son_deploylar({'servis': 'odeme-api'})"
+  ],
+  [
+   14.7,
+   "[araç]   son_deploylar çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   14.7,
+   "         | 2026-12-21 10:15 odeme-api   v2.8.0 Kart doğrulama iyileştirmesi"
+  ],
+  [
+   14.7,
+   "         | 2026-12-22 14:02 odeme-api   v2.8.1 Veritabanı ayarları yeni config dosyasına taşındı"
+  ],
+  [
+   14.7,
+   "[araç]   log_ara çalıştı, sonuç modele gönderildi:"
+  ],
+  [
+   14.7,
+   "         | 13:58:31 odeme-api   INFO  Ödeme alındı, 120 ms"
+  ],
+  [
+   14.7,
+   "         | 14:01:47 odeme-api   INFO  Ödeme alındı, 118 ms"
+  ],
+  [
+   14.7,
+   "         | 14:02:05 odeme-api   INFO  Uygulama başladı, sürüm v2.8.1"
+  ],
+  [
+   14.7,
+   "         | 14:02:06 odeme-api   INFO  Veritabanı bağlantı havuzu: max=10"
+  ],
+  [
+   14.7,
+   "         | 14:03:12 odeme-api   WARN  Bağlantı havuzunda bekleyen istek: 37"
+  ],
+  [
+   14.7,
+   "         | 14:03:20 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   14.7,
+   "         | 14:04:02 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   14.7,
+   "         | 14:06:15 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   14.7,
+   "         | 14:07:58 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)"
+  ],
+  [
+   32.9,
+   "[model]  Başka araç istemedi, cevabı yazdı"
+  ],
+  [
+   32.9,
+   "[bulgu]  Logdaki hata: \"odeme-db bağlantı havuzu dolu (10/10)\" hatası, saat 14:03:20'te başladı.  "
+  ],
+  [
+   32.9,
+   "Sürüm v2.8.0'dan v2.8.1'e geçiş yapılıp hata oluştu."
+  ],
+  [
+   33.0,
+   "[arama]  Runbook bulundu: veritabani-havuzu.md"
+  ],
+  [
+   33.0,
+   "[karar]  Model runbook'u okuyor: rollback gerekiyor mu?"
+  ],
+  [
+   34.5,
+   "         | Runbook'un ilk adımı: Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap."
+  ],
+  [
+   34.5,
+   "         | Rollback: gerekli"
+  ],
+  [
+   34.5,
+   "[durdu]  Graf bekliyor, state saklandı. Sıradaki: olay"
+  ],
+  [
+   34.5,
+   "[onay]   odeme-api v2.8.0 sürümüne dönsün mü? (e/h)"
+  ],
+  [
+   34.5,
+   "[sen]    Onayladın"
+  ],
+  [
+   34.5,
+   "[rollback] odeme-api v2.8.0 sürümüne alındı (sahte)"
+  ],
+  [
+   34.5,
+   "[yaz]    1. taslak yazılıyor..."
+  ],
+  [
+   39.4,
+   "         | baslik: odeme-db bağlantı havuzu dolu (10/10) hatası"
+  ],
+  [
+   39.4,
+   "         | ne_oldu: Saat 14:03:20'te v2.8.0'dan v2.8.1'e geçiş yapılıp odeme-db bağlantı havuzu dolu (10/10) hatası oluştu ve saat 14:03:20'de düzeldi."
+  ],
+  [
+   39.4,
+   "         | neden: v2.8.1 sürümünde odeme-db bağlantı havuzu sınırı 10/10 olarak ayarlanmıştır."
+  ],
+  [
+   39.4,
+   "         | ne_yapildi: odeme-api v2.8.0 sürümüne geri alındı."
+  ],
+  [
+   39.4,
+   "         | onlem: Sorunsuz ayar değerinin yeni sürümlerde korunması için odeme-db bağlantı havuzu sınırı ayarının v2.8.1 sürüme kadar korunması gerekmektedir."
+  ],
+  [
+   39.4,
+   "[denetle] Rapor loglarla karşılaştırılıyor..."
+  ],
+  [
+   41.9,
+   "[itiraz] Sorunsuz eski sürümdeki ayar değeri yok. Kanıt: 14:09:11 odeme-api   INFO  Veritabanı bağlantı havuzu: max=50"
+  ],
+  [
+   41.9,
+   "[itiraz] Sorunlu yeni sürümdeki ayar değeri yok. Kanıt: 14:02:06 odeme-api   INFO  Veritabanı bağlantı havuzu: max=10"
+  ],
+  [
+   41.9,
+   "[itiraz] Servisin düzeldiği saat yok ya da yanlış. Kanıt: 14:09:42 odeme-api   INFO  Ödeme alındı, 121 ms"
+  ],
+  [
+   41.9,
+   "[yaz]    2. taslak yazılıyor..."
+  ],
+  [
+   46.7,
+   "         | baslik: odeme-db bağlantı havuzu dolu hatası"
+  ],
+  [
+   46.7,
+   "         | ne_oldu: odeme-db bağlantı havuzu dolu (10/10) hatası, saat 14:03:20'te başladı ve saat 14:09:42'de düzeldi"
+  ],
+  [
+   46.7,
+   "         | neden: v2.8.0 sürümünden v2.8.1'e geçiş yapılıp odeme-api veritabanı bağlantı havuzu max değerini 50'den 10'a düşürme hatası oluştu"
+  ],
+  [
+   46.7,
+   "         | ne_yapildi: odeme-api v2.8.0 sürümüne geri alındı"
+  ],
+  [
+   46.7,
+   "         | onlem: sorunsuz ayar değerinin yeni sürümlerde korunması için veritabanı bağlantı havuzu max değerini 50 olarak sabitlenmesi gerekiyor"
+  ],
+  [
+   46.7,
+   "[denetle] Rapor loglarla karşılaştırılıyor..."
+  ],
+  [
+   46.7,
+   "[tamam]  İtiraz yok, rapor kabul edildi"
+  ],
+  [
+   46.7,
+   "[bitti]  46 sn"
+  ],
+  [
+   46.7,
+   ""
+  ],
+  [
+   46.7,
+   "CEVAP"
+  ],
+  [
+   46.7,
+   "OLAY RAPORU: odeme-db bağlantı havuzu dolu hatası"
+  ],
+  [
+   46.7,
+   "Ne oldu: odeme-db bağlantı havuzu dolu (10/10) hatası, saat 14:03:20'te başladı ve saat 14:09:42'de düzeldi"
+  ],
+  [
+   46.7,
+   "Neden: v2.8.0 sürümünden v2.8.1'e geçiş yapılıp odeme-api veritabanı bağlantı havuzu max değerini 50'den 10'a düşürme hatası oluştu"
+  ],
+  [
+   46.7,
+   "Ne yapıldı: odeme-api v2.8.0 sürümüne geri alındı"
+  ],
+  [
+   46.7,
+   "Önlem: sorunsuz ayar değerinin yeni sürümlerde korunması için veritabanı bağlantı havuzu max değerini 50 olarak sabitlenmesi gerekiyor"
+  ],
+  [
+   48.4,
+   ""
+  ]
+ ],
+ "ret": [
+  [
+   32.9,
+   "[sen]    Onaylamadın"
+  ],
+  [
+   32.9,
+   "[bitti]  32 sn"
+  ],
+  [
+   32.9,
+   ""
+  ],
+  [
+   32.9,
+   "CEVAP"
+  ],
+  [
+   32.9,
+   "Onay vermedin, sisteme dokunmadım. Runbook'un adımları:"
+  ],
+  [
+   32.9,
+   "1. Son deploy veritabanı ayarlarına dokunduysa önce bir önceki sürüme rollback yap."
+  ],
+  [
+   32.9,
+   "2. Rollback sonrası logda havuzun max=50 olduğunu doğrula."
+  ],
+  [
+   32.9,
+   "3. Havuz boyutunu canlıda elle büyütmek yasaktır, aynı veritabanını kullanan diğer servisler bağlantısız kalır."
+  ],
+  [
+   34.5,
+   ""
+  ]
+ ]
+}

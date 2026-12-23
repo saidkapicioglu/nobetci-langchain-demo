@@ -1,0 +1,37 @@
+Vector Databases: A Short Introduction
+
+A vector database stores lists of numbers, called vectors, and finds the ones that are closest to each other. That sounds abstract, but it solves a very concrete problem: searching by meaning instead of by exact words. A classic SQL query with LIKE can only find rows that contain the text you typed. A vector database can find a paragraph about "going back to the previous release" when you search for "rollback", even though the two texts share no words.
+
+What is an embedding?
+
+The numbers come from an embedding model. You give the model a piece of text and it returns a fixed-length list of numbers, for example 768 of them. The model is trained so that texts with similar meaning get similar numbers. The sentences "the payment failed" and "the customer could not pay" end up close to each other, while "the best pizza in town" ends up far away. The individual numbers mean nothing to a human. Only the distance between two vectors is useful.
+
+The same embedding model must be used for storing and for searching. Vectors produced by two different models live in two different spaces, so comparing them gives meaningless results. If you change the model, you have to embed every document again.
+
+How is similarity measured?
+
+The most common measure is cosine similarity, which looks at the angle between two vectors. A value close to 1 means the texts are very similar, and a value close to 0 means they have little in common. Dot product and Euclidean distance are other popular choices. The absolute score depends on the embedding model, so it is safer to compare scores with each other than to rely on one fixed number. Many production systems still set a minimum score, so that clearly unrelated results are dropped.
+
+Why not just use a normal database?
+
+Comparing the question with every stored vector works well for a few thousand records. With millions of records it becomes slow. Vector databases build special indexes to avoid checking everything. The best known one is HNSW, a layered graph that lets the search jump quickly to the right neighbourhood and then look around there. The price is accuracy: the search is approximate, which means it may miss a true nearest neighbour now and then. This trade-off is called approximate nearest neighbour search, or ANN.
+
+Well-known options
+
+Pinecone is a managed vector database that runs in the cloud. In machine learning projects it is used to store embeddings and to run similarity search without operating any servers. You create an index, send your vectors with an identifier and optional metadata, and query it through an API. It is a common choice for semantic search, recommendations and retrieval augmented generation.
+
+Milvus is an open source vector database originally created by Zilliz, a company that also offers it as a managed service. Weaviate and Qdrant are open source projects as well, each developed by a company of the same name. Chroma is a lightweight open source option that is popular for prototypes. If you already run PostgreSQL, the pgvector extension adds a vector column type and similarity search to it. FAISS, developed at Meta, is a library rather than a database: it is very fast, but storage, updates and access control are left to you.
+
+Metadata and filtering
+
+Each vector is usually stored together with the original text and some metadata, such as the source file, the author or the date. Metadata makes two things possible. First, the application can show where an answer came from. Second, the search can be limited, for example to documents of one team or to files the current user is allowed to read. Access control should always be applied in the query itself, not left to the language model.
+
+Vector databases and language models
+
+Large language models do not know your private documents. Retrieval augmented generation, or RAG, closes this gap in two phases. In the first phase the documents are split into chunks, each chunk is embedded, and the vectors are stored. In the second phase the question is embedded with the same model, the closest chunks are fetched, and they are added to the prompt. The model then answers using that text.
+
+The size of the chunks matters. Very large chunks mix several topics, so their vector describes none of them well. Very small chunks lose their context. Splitting on headings or paragraphs is a good starting point, and the right size is found by testing with real questions.
+
+When do you not need one?
+
+If all of your documents fit comfortably into the prompt, you can simply send them. If users search for exact values such as an order number or an error code, a keyword index is the better tool. Many systems combine both and call it hybrid search. For a small demo, keeping the vectors in memory and saving them to a file is perfectly fine, and that is what this example does.

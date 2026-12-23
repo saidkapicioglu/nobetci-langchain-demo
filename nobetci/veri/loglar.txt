@@ -1,0 +1,15 @@
+13:52:18 bildirim-api INFO  Bildirim gönderildi, 35 ms
+13:55:10 siparis-api INFO  Sipariş oluşturuldu, 41 ms
+13:58:31 odeme-api   INFO  Ödeme alındı, 120 ms
+14:01:47 odeme-api   INFO  Ödeme alındı, 118 ms
+14:02:05 odeme-api   INFO  Uygulama başladı, sürüm v2.8.1
+14:02:06 odeme-api   INFO  Veritabanı bağlantı havuzu: max=10
+14:03:12 odeme-api   WARN  Bağlantı havuzunda bekleyen istek: 37
+14:03:20 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)
+14:04:02 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)
+14:04:31 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'
+14:05:02 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'
+14:05:40 siparis-api INFO  Sipariş oluşturuldu, 44 ms
+14:06:15 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)
+14:07:20 bildirim-api ERROR 500 POST /bildirim RedisError: OOM command not allowed when used memory > 'maxmemory'
+14:07:58 odeme-api   ERROR 500 POST /odeme TimeoutError: odeme-db bağlantı havuzu dolu (10/10)
